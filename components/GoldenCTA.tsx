@@ -2,42 +2,47 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { PROFILE_DATA } from "@/config/profile";
 
 export default function GoldenCTA() {
+  const { cta } = PROFILE_DATA;
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6, duration: 0.6, type: "spring", bounce: 0.4 }}
-      className="w-full max-w-sm px-5 mx-auto relative z-10 mb-8"
+      transition={{ delay: 0.8, type: "spring", stiffness: 100 }}
+      className="w-full max-w-sm px-5 mx-auto relative z-10 mb-10 group"
     >
-      <div className="relative group cursor-pointer">
-        {/* Glow Background */}
-        <div className="absolute -inset-1 bg-gradient-to-r from-[#0052FF] to-[#BC00FF] rounded-2xl blur-lg opacity-60 group-hover:opacity-100 transition duration-500 will-change-transform"></div>
-        
-        {/* Tooltip text - above button */}
-        <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[240px] text-center">
-          <p className="text-xs text-white/80 font-medium whitespace-nowrap animate-bounce drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
-            매일 업데이트되는 AI 비즈니스 인사이트 받기 ✨
-          </p>
+      {/* Tooltip */}
+      <div className="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div className="bg-white/90 text-black text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap">
+          참여코드: AI Insight!
+          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-white/90"></div>
+        </div>
+      </div>
+
+      {/* Glowing background behind button */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-[#0052FF] via-[#BC00FF] to-[#0052FF] rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200 animate-gradient-xy"></div>
+      
+      <div className="relative">
+        <div className="absolute inset-0 overflow-hidden rounded-2xl">
+          <div className="absolute h-full w-12 bg-white/20 skew-x-[30deg] animate-shimmer"></div>
         </div>
 
         {/* The Button */}
         <a 
-          href="https://open.kakao.com/o/gaQPZryh"
+          href={cta.url}
           target="_blank"
           rel="noopener noreferrer"
           className="relative flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl rounded-2xl border border-white/20 transition-transform duration-300 transform group-hover:scale-[1.02] active:scale-95"
         >
-          <Image src="/kakao.png" alt="KakaoTalk" width={28} height={28} className="mr-3 rounded-md" />
+          {cta.iconImage && (
+            <Image src={cta.iconImage} alt="CTA Icon" width={28} height={28} className="mr-3 rounded-md" />
+          )}
           <span className="text-lg font-bold text-white tracking-wide">
-            실시간 AI 인사이트 단톡방 입장
+            {cta.title}
           </span>
-          
-          {/* Shimmer effect overlay */}
-          <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
-            <div className="absolute top-0 bottom-0 left-[-100%] w-[50%] bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-30deg] animate-[shimmer_3s_infinite]" />
-          </div>
         </a>
       </div>
     </motion.div>

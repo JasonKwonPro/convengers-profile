@@ -1,61 +1,17 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Users, Zap } from "lucide-react";
+import { Users, Zap, Briefcase } from "lucide-react";
 import Image from "next/image";
 import React, { useRef, useState } from "react";
+import { PROFILE_DATA } from "@/config/profile";
 
-type LinkItem = {
-  id: string;
-  title: string;
-  description: string;
-  image?: string;
-  icon?: React.ElementType;
-  url: string;
-  badge?: string;
-  color: string;
-  disabled: boolean;
+// 아이콘 매핑 테이블
+const iconMap: Record<string, React.ElementType> = {
+  Users: Users,
+  Zap: Zap,
+  Briefcase: Briefcase,
 };
-
-const links: LinkItem[] = [
-  {
-    id: "convengers",
-    title: "Convengers",
-    description: "AI Ecosystem Builder",
-    image: "/convengers.png",
-    url: "https://www.convenger.com",
-    color: "from-gray-100 to-white",
-    disabled: false,
-  },
-  {
-    id: "solpclub",
-    title: "SolpClub",
-    description: "AI 실전 비즈니스 커뮤니티 및 교육 연결",
-    image: "/solpclub.jpg",
-    url: "https://www.solpclub.com",
-    color: "from-blue-500 to-cyan-400",
-    disabled: false,
-  },
-  {
-    id: "axellent",
-    title: "AXellent AI",
-    description: "기업용 AX 전환 컨설팅 서비스",
-    image: "/axellent.png",
-    url: "https://www.axellent.ai",
-    color: "from-purple-500 to-indigo-500",
-    disabled: false,
-  },
-  {
-    id: "gropost",
-    title: "GroPost",
-    description: "AI 콘텐츠 자동화 솔루션",
-    icon: Zap,
-    url: "#",
-    badge: "2026.04 Launch",
-    color: "from-gray-600 to-gray-800",
-    disabled: true,
-  },
-];
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -63,17 +19,19 @@ const containerVariants: Variants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.15,
-      delayChildren: 0.9,
+      delayChildren: 1.0,
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
+  hidden: { opacity: 0, scale: 0.8, y: 20 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100 } },
 };
 
 export default function BusinessCards() {
+  const { businesses } = PROFILE_DATA;
+
   return (
     <motion.div
       variants={containerVariants}
@@ -81,14 +39,18 @@ export default function BusinessCards() {
       animate="show"
       className="w-full max-w-sm px-5 mx-auto relative z-10 flex flex-col gap-4 mb-24"
     >
-      {links.map((link) => (
-        <Card key={link.id} link={link} />
-      ))}
+      {businesses.map((biz) => {
+        const link = {
+          ...biz,
+          icon: biz.iconName ? iconMap[biz.iconName] : undefined,
+        };
+        return <Card key={link.id} link={link} />;
+      })}
     </motion.div>
   );
 }
 
-function Card({ link }: { link: LinkItem }) {
+function Card({ link }: { link: any }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
