@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { PROFILE_DATA } from "@/config/profile";
 
